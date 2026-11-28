@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lista de clientes de bd_ventas">
-  <title>Lista de clientes - bd_ventas</title>
+  <title>Podología Elena Toledo | El Agustino</title>
   <style>
     :root {
       color-scheme: light;
@@ -213,12 +213,418 @@
       .busqueda { align-items: stretch; }
       table { min-width: 760px; }
     }
+
+    .barra-superior {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #123b68;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .marca-sello {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      background: #123b68;
+      font-size: 1.05rem;
+    }
+
+    .marca small {
+      display: block;
+      color: #58718b;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .navegacion {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .navegacion a {
+      color: #244f78;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .navegacion a:hover { color: #0b6db7; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      margin: 1rem 0 2.5rem;
+      padding: clamp(1.4rem, 4vw, 3.5rem);
+      border: 1px solid #c9dcf2;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e2f0ff, #f8fbff 58%, #d4e8fb);
+      box-shadow: 0 14px 40px rgb(18 59 104 / 10%);
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 0.45rem 0 1rem;
+      color: #123b68;
+      font-size: clamp(2.15rem, 5vw, 3.55rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .sobrelinea {
+      margin: 0;
+      color: #17649e;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .hero-texto {
+      max-width: 560px;
+      color: #395b79;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .botones-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+
+    .botones-hero a, .boton-enlace {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid #1f5f99;
+      border-radius: 8px;
+      color: #fff;
+      background: #1f5f99;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .botones-hero a:hover, .boton-enlace:hover { background: #174a78; }
+
+    .botones-hero a.secundario {
+      border-color: #8ca9c7;
+      color: #234b73;
+      background: #fff;
+    }
+
+    .imagen-hero {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+      border: 6px solid rgb(255 255 255 / 85%);
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgb(18 59 104 / 18%);
+    }
+
+    .imagen-hero img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+    }
+
+    .imagen-hero figcaption {
+      position: absolute;
+      right: 0.65rem;
+      bottom: 0.65rem;
+      left: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 7px;
+      color: #fff;
+      background: rgb(11 46 79 / 78%);
+      font-size: 0.78rem;
+    }
+
+    .seccion-sitio {
+      margin: 3.5rem 0;
+      scroll-margin-top: 1rem;
+    }
+
+    .encabezado-seccion {
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      text-align: center;
+    }
+
+    .encabezado-seccion .sobrelinea { margin-bottom: 0.45rem; }
+
+    .encabezado-seccion h2, .historia h2, .contacto h2 {
+      margin: 0 0 0.7rem;
+      color: #123b68;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .encabezado-seccion p, .texto-sitio {
+      color: #496782;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .tarjetas-info, .tarjetas-servicio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tarjeta-info, .tarjeta-servicio {
+      overflow: hidden;
+      border: 1px solid #d3e2f1;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgb(18 59 104 / 6%);
+    }
+
+    .tarjeta-info { padding: 1.2rem; }
+
+    .numero-info {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      margin-bottom: 0.7rem;
+      border-radius: 50%;
+      color: #fff;
+      background: #2878b8;
+      font-weight: 800;
+    }
+
+    .tarjeta-info h3, .tarjeta-servicio h3 {
+      margin: 0 0 0.45rem;
+      color: #174a78;
+      font-size: 1.05rem;
+    }
+
+    .tarjeta-info p, .tarjeta-servicio p {
+      margin: 0;
+      color: #526b85;
+      line-height: 1.65;
+    }
+
+    .tarjeta-servicio img {
+      display: block;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: #dceafa;
+    }
+
+    .tarjeta-servicio-contenido { padding: 1rem 1.1rem 1.2rem; }
+
+    .nota-imagenes {
+      margin: 0.9rem 0 0;
+      color: #617a92;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .historia {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 18px;
+      background: #e5f1fc;
+    }
+
+    .historia-sello {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      border: 1px solid #c4dcef;
+      border-radius: 15px;
+      color: #1e6197;
+      background: linear-gradient(145deg, #d4e9fa, #f8fbff);
+      font-size: clamp(3rem, 8vw, 6rem);
+    }
+
+    .contacto {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: clamp(1.4rem, 4vw, 2.4rem);
+      border-radius: 18px;
+      color: #fff;
+      background: #123b68;
+    }
+
+    .contacto h2 { color: #fff; }
+    .contacto p { color: #d7e8f8; line-height: 1.7; }
+    .contacto .boton-enlace { border-color: #fff; color: #123b68; background: #fff; }
+    .contacto .boton-enlace:hover { background: #e3f1ff; }
+
+    .clientes-admin {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #c9dcf2;
+    }
+
+    .clientes-admin > h2 { color: #123b68; }
+
+    .pie-pagina {
+      margin-top: 3rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid #c9dcf2;
+      color: #58718b;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .barra-superior { align-items: flex-start; flex-direction: column; }
+      .hero, .historia { grid-template-columns: 1fr; }
+      .imagen-hero, .imagen-hero img { min-height: 260px; }
+      .tarjetas-info, .tarjetas-servicio { grid-template-columns: 1fr; }
+      .tarjeta-servicio img { height: 230px; }
+      .contacto { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .navegacion { gap: 0.7rem 1rem; }
+      .hero { padding: 1.2rem; }
+      .imagen-hero, .imagen-hero img { min-height: 220px; }
+    }
+
   </style>
 </head>
 <body>
   <main>
-    <h1>Lista de clientes - bd_ventas</h1>
-    <p id="total-clientes">Clientes en total: Cargando...</p>
+    <header class="barra-superior" id="inicio">
+      <a class="marca" href="#inicio">
+        <span class="marca-sello" aria-hidden="true">ET</span>
+        <span>Podología Elena Toledo<small>El Agustino · Lima</small></span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#podologia">Podología</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#historia">Historia</a>
+        <a href="#contacto">Contáctenos</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div>
+        <p class="sobrelinea">PODOLOGÍA · EL AGUSTINO</p>
+        <h1 id="titulo-principal">Cuidado para tus pies, bienestar en cada paso</h1>
+        <p class="hero-texto">Atención podológica cercana y orientación para cuidar la salud de tus pies. Un espacio para recibir evaluación, cuidado y recomendaciones personalizadas con Elena Toledo.</p>
+        <div class="botones-hero">
+          <a href="#servicios">Conoce la atención</a>
+          <a class="secundario" href="#contacto">Contáctenos</a>
+        </div>
+      </div>
+      <figure class="imagen-hero">
+        <img src="https://images.unsplash.com/photo-1746806942505-7215c07810ae?auto=format&amp;fit=crop&amp;w=1300&amp;q=85" alt="Profesional de salud revisando los pies de una paciente; imagen referencial" fetchpriority="high">
+        <figcaption>Atención de los pies · imagen referencial</figcaption>
+      </figure>
+    </section>
+
+    <section class="seccion-sitio" id="podologia">
+      <div class="encabezado-seccion">
+        <p class="sobrelinea">CUIDADO INTEGRAL</p>
+        <h2>¿Qué es la podología?</h2>
+        <p>La podología se ocupa del cuidado y la salud de los pies. Incluye la observación de la piel y las uñas, la prevención de molestias y la orientación para mantener una buena higiene y comodidad al caminar.</p>
+      </div>
+      <div class="tarjetas-info">
+        <article class="tarjeta-info">
+          <span class="numero-info">01</span>
+          <h3>Evaluar</h3>
+          <p>Observar el estado de los pies y reconocer cambios que merecen atención.</p>
+        </article>
+        <article class="tarjeta-info">
+          <span class="numero-info">02</span>
+          <h3>Cuidar</h3>
+          <p>Recibir cuidado podológico e indicaciones acordes a cada necesidad.</p>
+        </article>
+        <article class="tarjeta-info">
+          <span class="numero-info">03</span>
+          <h3>Prevenir</h3>
+          <p>Adoptar hábitos de higiene, calzado y cuidado que favorezcan el bienestar diario.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion-sitio" id="servicios">
+      <div class="encabezado-seccion">
+        <p class="sobrelinea">ATENCIÓN PERSONALIZADA</p>
+        <h2>¿Por qué es importante la podología?</h2>
+        <p>Los pies nos sostienen y nos permiten desplazarnos cada día. Cuidarlos ayuda a mantener la comodidad, atender molestias a tiempo y prestar atención a cambios en la piel o las uñas.</p>
+      </div>
+      <div class="tarjetas-servicio">
+        <article class="tarjeta-servicio">
+          <img src="https://images.unsplash.com/photo-1758654859934-2a03792260a0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Podólogo evaluando el pie de una persona; imagen referencial" loading="lazy" decoding="async">
+          <div class="tarjeta-servicio-contenido">
+            <h3>Evaluación de los pies</h3>
+            <p>Revisión general de la piel y las uñas, con orientación sobre los cuidados que convienen en cada caso.</p>
+          </div>
+        </article>
+        <article class="tarjeta-servicio">
+          <img src="https://images.unsplash.com/photo-1768508236664-3f294aaf7d41?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Atención clínica de un pie; imagen referencial" loading="lazy" decoding="async">
+          <div class="tarjeta-servicio-contenido">
+            <h3>Cuidado podológico</h3>
+            <p>Atención enfocada en el bienestar, la higiene y el cuidado responsable de los pies.</p>
+          </div>
+        </article>
+        <article class="tarjeta-servicio">
+          <img src="https://images.unsplash.com/photo-1746806942505-7215c07810ae?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Personal de salud examinando los pies de una paciente; imagen referencial" loading="lazy" decoding="async">
+          <div class="tarjeta-servicio-contenido">
+            <h3>Prevención y orientación</h3>
+            <p>Recomendaciones sencillas para el cuidado cotidiano y para saber cuándo consultar a un profesional de salud.</p>
+          </div>
+        </article>
+      </div>
+      <p class="nota-imagenes">Las fotografías son referenciales y no representan el consultorio ni tratamientos realizados por Elena Toledo.</p>
+    </section>
+
+    <section class="seccion-sitio historia" id="historia">
+      <div class="historia-sello" aria-hidden="true">✦</div>
+      <div>
+        <p class="sobrelinea">HISTORIA</p>
+        <h2>Una atención que acompaña cada paso</h2>
+        <p class="texto-sitio">El cuidado de los pies ha acompañado a las personas desde hace siglos. Hoy, la podología reúne conocimientos de salud, higiene y prevención para ayudar a conservar su comodidad y función.</p>
+        <p class="texto-sitio">Elena Toledo acerca este cuidado a la comunidad de El Agustino con una atención respetuosa y centrada en cada persona.</p>
+      </div>
+    </section>
+
+    <section class="seccion-sitio contacto" id="contacto">
+      <div>
+        <p class="sobrelinea">EL AGUSTINO · LIMA</p>
+        <h2>Contáctenos</h2>
+        <p>Atención podológica de Elena Toledo en el distrito de El Agustino. La dirección compartida corresponde al distrito; coordina el punto exacto y la disponibilidad antes de acercarte.</p>
+      </div>
+      <a class="boton-enlace" href="https://www.google.com/maps/search/?api=1&amp;query=El+Agustino%2C+Lima%2C+Per%C3%BA" target="_blank" rel="noopener noreferrer">Ver El Agustino en el mapa</a>
+    </section>
+
+    <section class="clientes-admin" id="clientes" aria-labelledby="titulo-clientes">
+      <h2 id="titulo-clientes">Gestión de clientes</h2>
+      <p class="texto-sitio">Consulta, registra y administra clientes desde esta sección.</p>
+      <p id="total-clientes">Clientes en total: Cargando...</p>
 
     <section class="panel panel-contenido" aria-label="Búsqueda de clientes">
       <label for="buscar-cliente">Buscar por nombre</label>
@@ -274,7 +680,9 @@
       </table>
       <p id="sin-resultados" hidden></p>
     </section>
+    </section>
   </main>
+  <footer class="pie-pagina">Podología Elena Toledo · El Agustino, Lima · Cuida tus pies en cada etapa de la vida.</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
