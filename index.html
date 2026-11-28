@@ -119,6 +119,23 @@
       estado.classList.toggle("error", esError);
     }
 
+    function obtenerDetalleError(error) {
+      if (error && typeof error === "object") {
+        const partes = [];
+        if (error.message) partes.push(String(error.message));
+        if (error.code) partes.push(`Código: ${String(error.code)}`);
+        if (error.details) partes.push(String(error.details));
+        if (error.hint) partes.push(`Sugerencia: ${String(error.hint)}`);
+        if (partes.length > 0) return partes.join(". ");
+        try {
+          return JSON.stringify(error);
+        } catch {
+          return "El servicio devolvió un error sin detalle legible.";
+        }
+      }
+      return error == null ? "Error desconocido." : String(error);
+    }
+
     async function cargarClientes() {
       try {
         const { data, error } = await clienteSupabase
@@ -146,8 +163,8 @@
         estado.hidden = true;
         tabla.hidden = false;
       } catch (error) {
-        const detalle = error instanceof Error ? error.message : String(error);
-        mostrarEstado(`No se pudieron cargar los clientes. Revisa tu conexión y los permisos de la tabla. Detalle: ${detalle}`, true);
+        const detalle = obtenerDetalleError(error);
+        mostrarEstado(`No se pudieron cargar los clientes. Verifica la conexión y los permisos de lectura de la tabla. Detalle: ${detalle}`, true);
       }
     }
 
