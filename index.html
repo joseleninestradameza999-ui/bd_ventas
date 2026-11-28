@@ -9,8 +9,8 @@
     :root {
       color-scheme: light;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #172b4d;
-      background: #f4f7fb;
+      color: #102a43;
+      background: #eff6ff;
     }
 
     * { box-sizing: border-box; }
@@ -22,31 +22,130 @@
     }
 
     main {
-      width: min(100%, 1100px);
+      width: min(100%, 1150px);
       margin: 0 auto;
     }
 
     h1 {
-      margin: 0 0 1.25rem;
+      margin: 0 0 0.4rem;
+      color: #123b68;
       font-size: clamp(1.5rem, 4vw, 2rem);
       line-height: 1.2;
     }
 
+    h2 {
+      margin: 0 0 1rem;
+      color: #123b68;
+      font-size: 1.15rem;
+    }
+
+    #total-clientes {
+      margin: 0 0 1.25rem;
+      color: #42617f;
+    }
+
     .panel {
+      margin-bottom: 1rem;
       overflow: hidden;
-      border: 1px solid #dce4ef;
+      border: 1px solid #c9dcf2;
       border-radius: 12px;
       background: #fff;
-      box-shadow: 0 4px 16px rgb(23 43 77 / 6%);
+      box-shadow: 0 4px 16px rgb(18 59 104 / 7%);
     }
 
-    #estado {
+    .panel-contenido { padding: 1rem; }
+
+    #estado, #estado-formulario {
       margin: 0;
-      padding: 1rem 1.1rem;
-      color: #526581;
+      color: #42617f;
     }
 
-    #estado.error { color: #a12622; }
+    #estado.error, #estado-formulario.error { color: #a12622; }
+    #estado.exito, #estado-formulario.exito { color: #17603a; }
+
+    .busqueda {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #274c70;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #a9c4e2;
+      border-radius: 7px;
+      color: #102a43;
+      background: #fff;
+      font: inherit;
+    }
+
+    input:focus {
+      border-color: #2367a5;
+      outline: 3px solid rgb(35 103 165 / 18%);
+    }
+
+    #resumen-busqueda {
+      margin: 0.65rem 0 0;
+      color: #526b85;
+      font-size: 0.9rem;
+    }
+
+    .formulario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .campo { min-width: 0; }
+
+    .acciones-formulario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      min-height: 38px;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid #1f5f99;
+      border-radius: 7px;
+      color: #fff;
+      background: #1f5f99;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #174a78; }
+    button:focus-visible { outline: 3px solid #8bb9e6; outline-offset: 2px; }
+    button:disabled { cursor: wait; opacity: 0.65; }
+
+    button.secundario {
+      border-color: #8ca9c7;
+      color: #234b73;
+      background: #f0f6fc;
+    }
+
+    button.secundario:hover { background: #e0edf9; }
+
+    button.peligro {
+      border-color: #a12622;
+      background: #a12622;
+    }
+
+    button.peligro:hover { background: #7f1d1a; }
+
+    #estado-formulario { margin-top: 0.75rem; }
 
     .tabla-contenedor { overflow-x: auto; }
 
@@ -57,49 +156,123 @@
     }
 
     th, td {
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid #e7edf5;
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid #dce8f5;
       vertical-align: top;
     }
 
     th {
-      background: #f7f9fc;
-      color: #526581;
-      font-size: 0.8rem;
+      color: #fff;
+      background: #123b68;
+      font-size: 0.82rem;
       font-weight: 650;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      letter-spacing: 0.025em;
     }
 
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #f8fbff; }
+    th button {
+      min-height: auto;
+      padding: 0;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+    }
 
-    @media (max-width: 600px) {
-      body { padding: 1.25rem 0.75rem; }
-      th, td { padding: 0.75rem; }
-      table { min-width: 620px; }
+    th button:hover { color: #cfe5ff; background: transparent; }
+    th[aria-sort="ascending"] .indicador-orden::after { content: " ▲"; }
+    th[aria-sort="descending"] .indicador-orden::after { content: " ▼"; }
+
+    tbody tr:nth-child(even) { background: #f5f9fe; }
+    tbody tr:hover { background: #eaf3fc; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .acciones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .acciones-fila button {
+      min-height: 34px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.88rem;
+    }
+
+    #sin-resultados {
+      margin: 0;
+      padding: 1rem;
+      color: #526b85;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 0.7rem; }
+      .formulario-grid { grid-template-columns: 1fr; }
+      .busqueda { align-items: stretch; }
+      table { min-width: 760px; }
     }
   </style>
 </head>
 <body>
   <main>
     <h1>Lista de clientes - bd_ventas</h1>
-    <section class="panel" aria-label="Clientes registrados">
-      <p id="estado" role="status" aria-live="polite">Cargando...</p>
-      <div class="tabla-contenedor">
-        <table id="tabla-clientes" hidden>
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">Nombre</th>
-              <th scope="col">Correo</th>
-              <th scope="col">Teléfono</th>
-              <th scope="col">Ciudad</th>
-            </tr>
-          </thead>
-          <tbody id="filas-clientes"></tbody>
-        </table>
+    <p id="total-clientes">Clientes en total: Cargando...</p>
+
+    <section class="panel panel-contenido" aria-label="Búsqueda de clientes">
+      <label for="buscar-cliente">Buscar por nombre</label>
+      <div class="busqueda">
+        <input id="buscar-cliente" type="search" autocomplete="off" placeholder="Escribe un nombre para filtrar">
       </div>
+      <p id="resumen-busqueda"></p>
+    </section>
+
+    <section class="panel panel-contenido" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Nuevo cliente</h2>
+      <form id="formulario-cliente">
+        <div class="formulario-grid">
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input id="nombre" name="nombre" type="text" maxlength="200" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" maxlength="320">
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" maxlength="50">
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <input id="ciudad" name="ciudad" type="text" maxlength="120">
+          </div>
+        </div>
+        <div class="acciones-formulario">
+          <button id="guardar-cliente" type="submit">Guardar</button>
+          <button id="cancelar-edicion" class="secundario" type="button" hidden>Cancelar edición</button>
+        </div>
+        <p id="estado-formulario" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p id="estado" role="status" aria-live="polite">Cargando...</p>
+    <section class="panel tabla-contenedor" aria-label="Tabla de clientes">
+      <table id="tabla-clientes" hidden>
+        <thead>
+          <tr>
+            <th scope="col" data-columna="id" aria-sort="none"><button type="button" data-ordenar="id">ID<span class="indicador-orden" aria-hidden="true"></span></button></th>
+            <th scope="col" data-columna="nombre" aria-sort="ascending"><button type="button" data-ordenar="nombre">Nombre<span class="indicador-orden" aria-hidden="true"></span></button></th>
+            <th scope="col" data-columna="correo" aria-sort="none"><button type="button" data-ordenar="correo">Correo<span class="indicador-orden" aria-hidden="true"></span></button></th>
+            <th scope="col" data-columna="telefono" aria-sort="none"><button type="button" data-ordenar="telefono">Teléfono<span class="indicador-orden" aria-hidden="true"></span></button></th>
+            <th scope="col" data-columna="ciudad" aria-sort="none"><button type="button" data-ordenar="ciudad">Ciudad<span class="indicador-orden" aria-hidden="true"></span></button></th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-clientes"></tbody>
+      </table>
+      <p id="sin-resultados" hidden></p>
     </section>
   </main>
 
@@ -109,24 +282,41 @@
     const LLAVE_PUBLICABLE = "sb_publishable_aG3iFchukmjVb925S2uGFg_PW-XalBG";
     const clienteSupabase = supabase.createClient(URL_SUPABASE, LLAVE_PUBLICABLE);
 
+    const columnas = ["id", "nombre", "correo", "telefono", "ciudad"];
+    const comparador = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+    let clientes = [];
+    let columnaOrden = "nombre";
+    let ascendente = true;
+    let idEnEdicion = null;
+
     const estado = document.getElementById("estado");
+    const totalClientes = document.getElementById("total-clientes");
     const tabla = document.getElementById("tabla-clientes");
     const filas = document.getElementById("filas-clientes");
-    const columnas = ["id", "nombre", "correo", "telefono", "ciudad"];
+    const sinResultados = document.getElementById("sin-resultados");
+    const buscarCliente = document.getElementById("buscar-cliente");
+    const resumenBusqueda = document.getElementById("resumen-busqueda");
+    const formulario = document.getElementById("formulario-cliente");
+    const tituloFormulario = document.getElementById("titulo-formulario");
+    const guardarCliente = document.getElementById("guardar-cliente");
+    const cancelarEdicion = document.getElementById("cancelar-edicion");
+    const estadoFormulario = document.getElementById("estado-formulario");
+    const campoNombre = document.getElementById("nombre");
 
-    function mostrarEstado(mensaje, esError = false) {
-      estado.textContent = mensaje;
-      estado.classList.toggle("error", esError);
+    function mostrarEstado(elemento, mensaje, tipo) {
+      elemento.textContent = mensaje;
+      elemento.classList.toggle("error", tipo === "error");
+      elemento.classList.toggle("exito", tipo === "exito");
     }
 
-    function obtenerDetalleError(error) {
+    function detalleError(error) {
       if (error && typeof error === "object") {
         const partes = [];
         if (error.message) partes.push(String(error.message));
-        if (error.code) partes.push(`Código: ${String(error.code)}`);
+        if (error.code) partes.push("Código: " + String(error.code));
         if (error.details) partes.push(String(error.details));
-        if (error.hint) partes.push(`Sugerencia: ${String(error.hint)}`);
-        if (partes.length > 0) return partes.join(". ");
+        if (error.hint) partes.push("Sugerencia: " + String(error.hint));
+        if (partes.length) return partes.join(". ");
         try {
           return JSON.stringify(error);
         } catch {
@@ -136,7 +326,67 @@
       return error == null ? "Error desconocido." : String(error);
     }
 
-    async function cargarClientes() {
+    function crearBoton(texto, clase, accion) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = texto;
+      if (clase) boton.className = clase;
+      boton.addEventListener("click", accion);
+      return boton;
+    }
+
+    function actualizarIndicadoresOrden() {
+      document.querySelectorAll("#tabla-clientes th[data-columna]").forEach((encabezado) => {
+        if (encabezado.dataset.columna === columnaOrden) {
+          encabezado.setAttribute("aria-sort", ascendente ? "ascending" : "descending");
+        } else {
+          encabezado.setAttribute("aria-sort", "none");
+        }
+      });
+    }
+
+    function dibujarClientes() {
+      const termino = buscarCliente.value.trim().toLocaleLowerCase("es");
+      const visibles = clientes
+        .filter((cliente) => String(cliente.nombre || "").toLocaleLowerCase("es").includes(termino))
+        .slice()
+        .sort((a, b) => {
+          const comparacion = comparador.compare(String(a[columnaOrden] ?? ""), String(b[columnaOrden] ?? ""));
+          return ascendente ? comparacion : -comparacion;
+        });
+
+      filas.replaceChildren();
+      resumenBusqueda.textContent = "Mostrando " + visibles.length + " de " + clientes.length + " clientes.";
+
+      for (const cliente of visibles) {
+        const fila = document.createElement("tr");
+        for (const columna of columnas) {
+          const celda = document.createElement("td");
+          celda.textContent = cliente[columna] == null ? "—" : String(cliente[columna]);
+          fila.appendChild(celda);
+        }
+
+        const celdaAcciones = document.createElement("td");
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-fila";
+        acciones.appendChild(crearBoton("Editar", "secundario", () => editarCliente(cliente)));
+        acciones.appendChild(crearBoton("Eliminar", "peligro", () => eliminarCliente(cliente)));
+        celdaAcciones.appendChild(acciones);
+        fila.appendChild(celdaAcciones);
+        filas.appendChild(fila);
+      }
+
+      sinResultados.hidden = visibles.length > 0;
+      if (visibles.length === 0) {
+        sinResultados.textContent = clientes.length === 0
+          ? "No hay clientes registrados."
+          : "No hay clientes que coincidan con la búsqueda.";
+      }
+      actualizarIndicadoresOrden();
+    }
+
+    async function cargarClientes(silencioso = false) {
+      if (!silencioso) mostrarEstado(estado, "Cargando...", "");
       try {
         const { data, error } = await clienteSupabase
           .from("clientes")
@@ -145,28 +395,135 @@
 
         if (error) throw error;
 
-        if (!data || data.length === 0) {
-          mostrarEstado("No hay clientes registrados.");
-          return;
-        }
-
-        for (const cliente of data) {
-          const fila = document.createElement("tr");
-          for (const columna of columnas) {
-            const celda = document.createElement("td");
-            celda.textContent = cliente[columna] == null ? "—" : String(cliente[columna]);
-            fila.appendChild(celda);
-          }
-          filas.appendChild(fila);
-        }
-
-        estado.hidden = true;
+        clientes = data || [];
+        totalClientes.textContent = "Clientes en total: " + clientes.length;
         tabla.hidden = false;
+        dibujarClientes();
+        if (!silencioso && clientes.length === 0) {
+          mostrarEstado(estado, "No hay clientes registrados.", "");
+        } else if (!silencioso) {
+          mostrarEstado(estado, "", "");
+        }
+        return true;
       } catch (error) {
-        const detalle = obtenerDetalleError(error);
-        mostrarEstado(`No se pudieron cargar los clientes. Verifica la conexión y los permisos de lectura de la tabla. Detalle: ${detalle}`, true);
+        mostrarEstado(estado, "No se pudieron cargar los clientes. Detalle: " + detalleError(error), "error");
+        return false;
       }
     }
+
+    function editarCliente(cliente) {
+      idEnEdicion = cliente.id;
+      campoNombre.value = cliente.nombre == null ? "" : String(cliente.nombre);
+      document.getElementById("correo").value = cliente.correo == null ? "" : String(cliente.correo);
+      document.getElementById("telefono").value = cliente.telefono == null ? "" : String(cliente.telefono);
+      document.getElementById("ciudad").value = cliente.ciudad == null ? "" : String(cliente.ciudad);
+      tituloFormulario.textContent = "Editar cliente";
+      guardarCliente.textContent = "Guardar cambios";
+      cancelarEdicion.hidden = false;
+      mostrarEstado(estadoFormulario, "Editando al cliente con ID " + cliente.id + ".", "");
+      campoNombre.focus();
+      document.getElementById("titulo-formulario").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function limpiarFormulario() {
+      formulario.reset();
+      idEnEdicion = null;
+      tituloFormulario.textContent = "Nuevo cliente";
+      guardarCliente.textContent = "Guardar";
+      cancelarEdicion.hidden = true;
+      mostrarEstado(estadoFormulario, "", "");
+    }
+
+    cancelarEdicion.addEventListener("click", () => {
+      limpiarFormulario();
+      mostrarEstado(estadoFormulario, "Edición cancelada.", "");
+    });
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const datos = {
+        nombre: campoNombre.value.trim(),
+        correo: document.getElementById("correo").value.trim() || null,
+        telefono: document.getElementById("telefono").value.trim() || null,
+        ciudad: document.getElementById("ciudad").value.trim() || null
+      };
+
+      if (!datos.nombre) {
+        mostrarEstado(estadoFormulario, "El nombre es obligatorio.", "error");
+        campoNombre.focus();
+        return;
+      }
+
+      guardarCliente.disabled = true;
+      cancelarEdicion.disabled = true;
+      mostrarEstado(estadoFormulario, idEnEdicion === null ? "Guardando cliente..." : "Actualizando cliente...", "");
+      try {
+        let resultado;
+        if (idEnEdicion === null) {
+          resultado = await clienteSupabase.from("clientes").insert(datos).select("id").single();
+        } else {
+          resultado = await clienteSupabase
+            .from("clientes")
+            .update(datos)
+            .eq("id", idEnEdicion)
+            .select("id")
+            .maybeSingle();
+        }
+        if (resultado.error) throw resultado.error;
+        if (idEnEdicion !== null && !resultado.data) {
+          throw new Error("No se encontró el cliente que intentas actualizar.");
+        }
+
+        const mensaje = idEnEdicion === null ? "Cliente guardado correctamente." : "Cliente actualizado correctamente.";
+        limpiarFormulario();
+        const cargado = await cargarClientes(true);
+        if (cargado) mostrarEstado(estadoFormulario, mensaje, "exito");
+      } catch (error) {
+        mostrarEstado(estadoFormulario, "No se pudo guardar el cliente. " + detalleError(error), "error");
+      } finally {
+        guardarCliente.disabled = false;
+        cancelarEdicion.disabled = false;
+      }
+    });
+
+    async function eliminarCliente(cliente) {
+      const confirmado = confirm("¿Seguro que deseas eliminar a " + String(cliente.nombre || "este cliente") + "? Esta acción no se puede deshacer.");
+      if (!confirmado) return;
+
+      mostrarEstado(estado, "Eliminando cliente...", "");
+      try {
+        const { data, error } = await clienteSupabase
+          .from("clientes")
+          .delete()
+          .eq("id", cliente.id)
+          .select("id")
+          .maybeSingle();
+        if (error) throw error;
+        if (!data) {
+          throw new Error("No se encontró el cliente. Es posible que ya haya sido eliminado.");
+        }
+        if (idEnEdicion === cliente.id) limpiarFormulario();
+        const cargado = await cargarClientes(true);
+        if (cargado) mostrarEstado(estado, "Cliente eliminado correctamente.", "exito");
+      } catch (error) {
+        mostrarEstado(estado, "No se pudo eliminar el cliente. " + detalleError(error), "error");
+      }
+    }
+
+    buscarCliente.addEventListener("input", dibujarClientes);
+
+    document.querySelectorAll("button[data-ordenar]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const columna = boton.dataset.ordenar;
+        if (columna === columnaOrden) {
+          ascendente = !ascendente;
+        } else {
+          columnaOrden = columna;
+          ascendente = true;
+        }
+        dibujarClientes();
+      });
+    });
 
     cargarClientes();
   </script>
