@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lista de clientes de bd_ventas">
+  <title>Lista de clientes - bd_ventas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172b4d;
+      background: #f4f7fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgb(23 43 77 / 6%);
+    }
+
+    #estado {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      color: #526581;
+    }
+
+    #estado.error { color: #a12622; }
+
+    .tabla-contenedor { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #e7edf5;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f7f9fc;
+      color: #526581;
+      font-size: 0.8rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbff; }
+
+    @media (max-width: 600px) {
+      body { padding: 1.25rem 0.75rem; }
+      th, td { padding: 0.75rem; }
+      table { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lista de clientes - bd_ventas</h1>
+    <section class="panel" aria-label="Clientes registrados">
+      <p id="estado" role="status" aria-live="polite">Cargando...</p>
+      <div class="tabla-contenedor">
+        <table id="tabla-clientes" hidden>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Ciudad</th>
+            </tr>
+          </thead>
+          <tbody id="filas-clientes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const URL_SUPABASE = "https://qjyubcotojmsutsqvssr.supabase.co";
+    const LLAVE_PUBLICABLE = "sb_publishable_A3gIFchukmjVb925S2uGFg_PW-XalBG";
+    const clienteSupabase = supabase.createClient(URL_SUPABASE, LLAVE_PUBLICABLE);
+
+    const estado = document.getElementById("estado");
+    const tabla = document.getElementById("tabla-clientes");
+    const filas = document.getElementById("filas-clientes");
+    const columnas = ["id", "nombre", "correo", "telefono", "ciudad"];
+
+    function mostrarEstado(mensaje, esError = false) {
+      estado.textContent = mensaje;
+      estado.classList.toggle("error", esError);
+    }
+
+    async function cargarClientes() {
+      try {
+        const { data, error } = await clienteSupabase
+          .from("clientes")
+          .select("id, nombre, correo, telefono, ciudad")
+          .order("nombre", { ascending: true });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          mostrarEstado("No hay clientes registrados.");
+          return;
+        }
+
+        for (const cliente of data) {
+          const fila = document.createElement("tr");
+          for (const columna of columnas) {
+            const celda = document.createElement("td");
+            celda.textContent = cliente[columna] == null ? "—" : String(cliente[columna]);
+            fila.appendChild(celda);
+          }
+          filas.appendChild(fila);
+        }
+
+        estado.hidden = true;
+        tabla.hidden = false;
+      } catch (error) {
+        const detalle = error instanceof Error ? error.message : String(error);
+        mostrarEstado(`No se pudieron cargar los clientes. Revisa tu conexión y los permisos de la tabla. Detalle: ${detalle}`, true);
+      }
+    }
+
+    cargarClientes();
+  </script>
+</body>
+</html>
