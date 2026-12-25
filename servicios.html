@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Servicios de podología de Elena Toledo en El Agustino">
+  <title>Servicios de podología | Elena Toledo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #102a43;
+      background: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    main { width: min(100%, 1050px); margin: 0 auto; }
+
+    .navegacion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .navegacion a {
+      color: #1f5f99;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .navegacion a:hover { text-decoration: underline; }
+
+    h1, h2 { color: #123b68; }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+    }
+
+    h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+
+    .introduccion, .nota {
+      color: #526b85;
+      line-height: 1.65;
+    }
+
+    .introduccion { margin: 0 0 1.5rem; }
+
+    .panel {
+      margin: 1rem 0;
+      padding: 1rem;
+      border: 1px solid #c9dcf2;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgb(18 59 104 / 7%);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #274c70;
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #a9c4e2;
+      border-radius: 7px;
+      color: #102a43;
+      background: #fff;
+      font: inherit;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    input:focus, textarea:focus {
+      border-color: #2367a5;
+      outline: 3px solid rgb(35 103 165 / 18%);
+    }
+
+    .formulario-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.85rem 1rem;
+    }
+
+    .campo { min-width: 0; }
+    .campo-descripcion { grid-column: 1 / -1; }
+
+    .acciones-formulario, .acciones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    button {
+      min-height: 39px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid #1f5f99;
+      border-radius: 7px;
+      color: #fff;
+      background: #1f5f99;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover { background: #174a78; }
+    button:focus-visible { outline: 3px solid #8bb9e6; outline-offset: 2px; }
+    button:disabled { cursor: wait; opacity: 0.65; }
+
+    button.secundario {
+      border-color: #8ca9c7;
+      color: #234b73;
+      background: #f0f6fc;
+    }
+
+    button.secundario:hover { background: #e0edf9; }
+
+    button.peligro {
+      border-color: #a12622;
+      background: #a12622;
+    }
+
+    button.peligro:hover { background: #7f1d1a; }
+
+    #estado, #estado-formulario { margin: 0.65rem 0 0; color: #42617f; }
+    #estado.error, #estado-formulario.error { color: #a12622; }
+    #estado.exito, #estado-formulario.exito { color: #17603a; }
+
+    .tabla-contenedor { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid #dce8f5;
+      vertical-align: top;
+    }
+
+    th {
+      color: #fff;
+      background: #123b68;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) { background: #f5f9fe; }
+    tbody tr:hover { background: #eaf3fc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .acciones-fila { margin-top: 0; white-space: nowrap; }
+    .acciones-fila button { min-height: 34px; padding: 0.35rem 0.65rem; font-size: 0.88rem; }
+
+    .pie {
+      margin-top: 1.5rem;
+      color: #58718b;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 1rem 0.65rem 1.5rem; }
+      .formulario-grid { grid-template-columns: 1fr; }
+      .campo-descripcion { grid-column: auto; }
+      table { min-width: 680px; }
+      th, td { padding: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="navegacion" aria-label="Navegación principal">
+      <a href="index.html">← Volver a Podología Elena Toledo</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+
+    <header>
+      <h1>Servicios de podología</h1>
+      <p class="introduccion">Conoce y administra los servicios de Podología Elena Toledo en El Agustino.</p>
+    </header>
+
+    <section class="panel" aria-label="Búsqueda de servicios">
+      <label for="buscar-servicio">Buscar servicio por nombre</label>
+      <input id="buscar-servicio" type="search" autocomplete="off" placeholder="Escribe el nombre del servicio">
+      <p class="nota" id="resumen-servicios"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Nuevo servicio</h2>
+      <form id="formulario-servicio">
+        <div class="formulario-grid">
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input id="nombre" name="nombre" type="text" maxlength="200" required>
+          </div>
+          <div class="campo">
+            <label for="costo">Costo</label>
+            <input id="costo" name="costo" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="campo campo-descripcion">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" maxlength="2000"></textarea>
+          </div>
+        </div>
+        <div class="acciones-formulario">
+          <button id="guardar-servicio" type="submit">Guardar</button>
+          <button id="cancelar-edicion" class="secundario" type="button" hidden>Cancelar edición</button>
+        </div>
+        <p id="estado-formulario" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p id="estado" role="status" aria-live="polite">Cargando...</p>
+    <section class="panel tabla-contenedor" aria-label="Lista de servicios">
+      <table id="tabla-servicios" hidden>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Costo</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-servicios"></tbody>
+      </table>
+      <p class="nota" id="sin-resultados" hidden></p>
+    </section>
+  </main>
+  <footer class="pie">Podología Elena Toledo · El Agustino, Lima</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const URL_SUPABASE = "https://qjyubcotojmsutsqvssr.supabase.co";
+    const LLAVE_PUBLICABLE = "sb_publishable_aG3iFchukmjVb925S2uGFg_PW-XalBG";
+    const clienteSupabase = supabase.createClient(URL_SUPABASE, LLAVE_PUBLICABLE);
+
+    let servicios = [];
+    let idEnEdicion = null;
+
+    const estado = document.getElementById("estado");
+    const tabla = document.getElementById("tabla-servicios");
+    const filas = document.getElementById("filas-servicios");
+    const buscarServicio = document.getElementById("buscar-servicio");
+    const resumenServicios = document.getElementById("resumen-servicios");
+    const sinResultados = document.getElementById("sin-resultados");
+    const formulario = document.getElementById("formulario-servicio");
+    const tituloFormulario = document.getElementById("titulo-formulario");
+    const campoNombre = document.getElementById("nombre");
+    const campoDescripcion = document.getElementById("descripcion");
+    const campoCosto = document.getElementById("costo");
+    const guardarServicio = document.getElementById("guardar-servicio");
+    const cancelarEdicion = document.getElementById("cancelar-edicion");
+    const estadoFormulario = document.getElementById("estado-formulario");
+
+    function mostrarEstado(elemento, mensaje, tipo) {
+      elemento.textContent = mensaje;
+      elemento.classList.toggle("error", tipo === "error");
+      elemento.classList.toggle("exito", tipo === "exito");
+    }
+
+    function detalleError(error) {
+      if (error && typeof error === "object") {
+        const partes = [];
+        if (error.message) partes.push(String(error.message));
+        if (error.code) partes.push("Código: " + String(error.code));
+        if (error.details) partes.push(String(error.details));
+        if (error.hint) partes.push("Sugerencia: " + String(error.hint));
+        if (partes.length > 0) return partes.join(". ");
+        try {
+          return JSON.stringify(error);
+        } catch {
+          return "El servicio devolvió un error sin detalle legible.";
+        }
+      }
+      return error == null ? "Error desconocido." : String(error);
+    }
+
+    function crearBoton(texto, clase, accion) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = texto;
+      if (clase) boton.className = clase;
+      boton.addEventListener("click", accion);
+      return boton;
+    }
+
+    function dibujarServicios() {
+      const termino = buscarServicio.value.trim().toLocaleLowerCase("es");
+      const visibles = servicios.filter((servicio) =>
+        String(servicio.nombre || "").toLocaleLowerCase("es").includes(termino)
+      );
+
+      filas.replaceChildren();
+      resumenServicios.textContent = "Mostrando " + visibles.length + " de " + servicios.length + " servicios.";
+
+      for (const servicio of visibles) {
+        const fila = document.createElement("tr");
+        const valores = [
+          servicio.id,
+          servicio.nombre,
+          servicio.descripcion,
+          servicio.costo
+        ];
+
+        for (const valor of valores) {
+          const celda = document.createElement("td");
+          celda.textContent = valor == null || valor === "" ? "—" : String(valor);
+          fila.appendChild(celda);
+        }
+
+        const celdaAcciones = document.createElement("td");
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-fila";
+        acciones.appendChild(crearBoton("Editar", "secundario", () => editarServicio(servicio)));
+        acciones.appendChild(crearBoton("Eliminar", "peligro", () => eliminarServicio(servicio)));
+        celdaAcciones.appendChild(acciones);
+        fila.appendChild(celdaAcciones);
+        filas.appendChild(fila);
+      }
+
+      sinResultados.hidden = visibles.length > 0;
+      if (visibles.length === 0) {
+        sinResultados.textContent = servicios.length === 0
+          ? "No hay servicios registrados."
+          : "No se encontraron servicios con ese nombre.";
+      }
+    }
+
+    async function cargarServicios(silencioso = false) {
+      if (!silencioso) mostrarEstado(estado, "Cargando...", "");
+      try {
+        const { data, error } = await clienteSupabase
+          .from("servicio")
+          .select("id, nombre, descripcion, costo")
+          .order("nombre", { ascending: true });
+
+        if (error) throw error;
+
+        servicios = data || [];
+        tabla.hidden = false;
+        dibujarServicios();
+        if (!silencioso && servicios.length === 0) {
+          mostrarEstado(estado, "No hay servicios registrados.", "");
+        } else if (!silencioso) {
+          mostrarEstado(estado, "", "");
+        }
+        return true;
+      } catch (error) {
+        mostrarEstado(estado, "No se pudieron cargar los servicios. Verifica la conexión y los permisos. Detalle: " + detalleError(error), "error");
+        return false;
+      }
+    }
+
+    function editarServicio(servicio) {
+      idEnEdicion = servicio.id;
+      campoNombre.value = servicio.nombre == null ? "" : String(servicio.nombre);
+      campoDescripcion.value = servicio.descripcion == null ? "" : String(servicio.descripcion);
+      campoCosto.value = servicio.costo == null ? "" : String(servicio.costo);
+      tituloFormulario.textContent = "Editar servicio";
+      guardarServicio.textContent = "Guardar cambios";
+      cancelarEdicion.hidden = false;
+      mostrarEstado(estadoFormulario, "Editando el servicio con ID " + servicio.id + ".", "");
+      campoNombre.focus();
+      tituloFormulario.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function limpiarFormulario() {
+      formulario.reset();
+      idEnEdicion = null;
+      tituloFormulario.textContent = "Nuevo servicio";
+      guardarServicio.textContent = "Guardar";
+      cancelarEdicion.hidden = true;
+      mostrarEstado(estadoFormulario, "", "");
+    }
+
+    cancelarEdicion.addEventListener("click", () => {
+      limpiarFormulario();
+      mostrarEstado(estadoFormulario, "Edición cancelada.", "");
+    });
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const nombre = campoNombre.value.trim();
+      if (!nombre) {
+        mostrarEstado(estadoFormulario, "El nombre del servicio es obligatorio.", "error");
+        campoNombre.focus();
+        return;
+      }
+
+      const costoIngresado = campoCosto.value.trim();
+      const datos = {
+        nombre,
+        descripcion: campoDescripcion.value.trim() || null,
+        costo: costoIngresado === "" ? null : costoIngresado
+      };
+
+      guardarServicio.disabled = true;
+      cancelarEdicion.disabled = true;
+      mostrarEstado(estadoFormulario, idEnEdicion === null ? "Guardando servicio..." : "Actualizando servicio...", "");
+      try {
+        let resultado;
+        if (idEnEdicion === null) {
+          resultado = await clienteSupabase.from("servicio").insert(datos).select("id").single();
+        } else {
+          resultado = await clienteSupabase
+            .from("servicio")
+            .update(datos)
+            .eq("id", idEnEdicion)
+            .select("id")
+            .maybeSingle();
+        }
+
+        if (resultado.error) throw resultado.error;
+        if (idEnEdicion !== null && !resultado.data) {
+          throw new Error("No se encontró el servicio que intentas actualizar.");
+        }
+
+        const mensaje = idEnEdicion === null ? "Servicio guardado correctamente." : "Servicio actualizado correctamente.";
+        limpiarFormulario();
+        const cargado = await cargarServicios(true);
+        if (cargado) mostrarEstado(estadoFormulario, mensaje, "exito");
+      } catch (error) {
+        mostrarEstado(estadoFormulario, "No se pudo guardar el servicio. " + detalleError(error), "error");
+      } finally {
+        guardarServicio.disabled = false;
+        cancelarEdicion.disabled = false;
+      }
+    });
+
+    async function eliminarServicio(servicio) {
+      const confirmado = confirm("¿Seguro que deseas eliminar el servicio “" + String(servicio.nombre || "sin nombre") + "”? Esta acción no se puede deshacer.");
+      if (!confirmado) return;
+
+      mostrarEstado(estado, "Eliminando servicio...", "");
+      try {
+        const { data, error } = await clienteSupabase
+          .from("servicio")
+          .delete()
+          .eq("id", servicio.id)
+          .select("id")
+          .maybeSingle();
+        if (error) throw error;
+        if (!data) {
+          throw new Error("No se encontró el servicio. Es posible que ya haya sido eliminado.");
+        }
+        if (idEnEdicion === servicio.id) limpiarFormulario();
+        const cargado = await cargarServicios(true);
+        if (cargado) mostrarEstado(estado, "Servicio eliminado correctamente.", "exito");
+      } catch (error) {
+        mostrarEstado(estado, "No se pudo eliminar el servicio. " + detalleError(error), "error");
+      }
+    }
+
+    buscarServicio.addEventListener("input", dibujarServicios);
+    cargarServicios();
+  </script>
+</body>
+</html>
